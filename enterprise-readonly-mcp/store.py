@@ -28,13 +28,16 @@ def _check_select(sql: str) -> None:
 
 
 def _check_tables(sql: str, allowed: set[str] | frozenset[str]) -> None:
-    """从 FROM / JOIN 子句中抽取表名，拒绝不在白名单的表。
-    简易词法实现，足以覆盖常见查询；生产可替换为 SQL 解析器。
+    """抽取 FROM 子句里所有表名（含逗号连接、引号包裹），拒绝不在白名单的表。
+    从第一个 FROM 起扫描，避免把 SELECT 列表里的逗号当成表名。
     """
     import re
 
     lowered = sql.lower()
-    for m in re.finditer(r"\b(?:from|join)\s+([a-zA-Z_][\w]*)", lowered):
+    start = lowered.find("from")
+    if start == -1:
+        return
+    for m in re.finditer(r"(?:\bfrom\b|\bjoin\b|,)\s*[\"'`\[]?([a-zA-Z_][\w]*)", lowered[start:]):
         table = m.group(1)
         if table not in allowed:
             raise PermissionError_(f"表 {table} 不在只读白名单 / table not in read-only whitelist")

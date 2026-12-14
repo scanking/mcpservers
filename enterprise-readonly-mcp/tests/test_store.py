@@ -39,6 +39,12 @@ def test_whitelist_join_ok():
     assert r["count"] == 2  # Acme、Globex 在 customers 表中；Initech 不在
 
 
+def test_reject_whitelist_bypass():
+    # 逗号连接与引号包裹的表名都不得绕过白名单
+    for sql in ("SELECT s.token FROM orders, secrets s", 'SELECT * FROM "secrets"'):
+        assert "error" in store.query_readonly(sql, db())
+
+
 def test_limit_applied():
     r = store.query_readonly("SELECT * FROM orders", db(), limit=2)
     assert r["count"] == 2
