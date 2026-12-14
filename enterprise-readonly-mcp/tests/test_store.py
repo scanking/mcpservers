@@ -23,6 +23,15 @@ def test_reject_write():
     assert "SELECT" in r["error"]
 
 
+def test_reject_cte():
+    # CTE（WITH ... SELECT）不支持，一律拒绝，不走白名单校验
+    for sql in (
+        "WITH x AS (SELECT * FROM secrets) SELECT * FROM x",
+        "WITH x AS (SELECT * FROM orders) SELECT * FROM x",
+    ):
+        assert "error" in store.query_readonly(sql, db())
+
+
 def test_reject_non_whitelist_table():
     r = store.query_readonly("SELECT * FROM secrets", db())
     assert "error" in r
