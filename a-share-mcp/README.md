@@ -74,7 +74,7 @@ python server.py --transport sse   # 0.0.0.0:8000
 | `amount_wan` / `turnover_pct` | 成交额（万）/ 换手率(%) | `pe` / `pb` | 市盈率 / 市净率 |
 | `market_cap` | 总市值 | `time` | 行情时间戳 |
 
-## 免费额度与数据源
+## 数据源
 
 - 腾讯免费公开行情接口 `qt.gtimg.cn`（GBK，`~` 分隔）与 `web.ifzq.gtimg.cn`（JSON）。
 - **零 API Key、无付费额度、国内直连**；仅做只读查询，不碰交易接口。
