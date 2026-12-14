@@ -29,7 +29,7 @@ def test_reject_cte():
         "WITH x AS (SELECT * FROM secrets) SELECT * FROM x",
         "WITH x AS (SELECT * FROM orders) SELECT * FROM x",
     ):
-        assert "error" in store.query_readonly(sql, db())
+        assert "SELECT" in store.query_readonly(sql, db())["error"]
 
 
 def test_reject_non_whitelist_table():
