@@ -1,0 +1,6 @@
+# 所有 Server 共用依赖（Python 3.10+）
+fastmcp>=2.0
+requests>=2.28
+
+# 测试
+pytest>=7.0
