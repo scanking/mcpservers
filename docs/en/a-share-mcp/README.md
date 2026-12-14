@@ -77,7 +77,7 @@ Available sectors: `银行` (banking), `白酒` (baijiu), `证券` (securities),
 ## Data Source
 
 - Tencent free public quote APIs `qt.gtimg.cn` (GBK, `~`-separated) and `web.ifzq.gtimg.cn` (JSON).
-- **Zero API key, no paid quota, direct access from mainland China**; read-only queries only, no trading endpoints.
+- **Zero API key, direct access from mainland China**; read-only queries only, no trading endpoints.
 - Quotes are delayed ~15 minutes, for reference only, **not investment advice**.
 
 ## Tests
