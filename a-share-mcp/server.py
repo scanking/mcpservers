@@ -1,4 +1,4 @@
-"""A 股行情查询 MCP Server（旗舰产品 / flagship）。
+"""A 股行情查询 MCP Server。
 
 暴露 4 个 Tool + 1 个 Resource + 1 个 Prompt：
     - get_realtime_quote      实时行情（中英双语参数）

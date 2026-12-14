@@ -6,7 +6,7 @@
 
 [![MCP](https://img.shields.io/badge/MCP-server-green)](https://modelcontextprotocol.io)
 
-## 30-Second Overview
+## Overview
 
 Say to your AI assistant "What is the price of Kweichow Moutai?", "Screen stocks under 10 CNY", or "How is the semiconductor sector doing?" — it will automatically call this Server's tools.
 
@@ -85,7 +85,3 @@ Available sectors: `银行` (banking), `白酒` (baijiu), `证券` (securities),
 ```bash
 pytest -q        # all mocked, no internet
 ```
-
-## Listing
-
-Apify / MCPize / Agensi configs are in the `listing/` directory of the repository; the pre-launch 6-point checklist is in `listing/PRE_LAUNCH_CHECKLIST.md`.

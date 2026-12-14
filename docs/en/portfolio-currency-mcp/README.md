@@ -1,4 +1,4 @@
-# Currency Conversion MCP Server (Practice Work)
+# Currency Conversion MCP Server
 
 [中文版](../../../portfolio-currency-mcp/README.md)
 

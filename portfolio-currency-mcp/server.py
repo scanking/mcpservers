@@ -1,4 +1,4 @@
-"""作品集练手 Server #2：汇率换算（免费公开接口，零 Key）。
+"""汇率换算 MCP Server（免费公开接口，零 Key）。
 
 Tool: convert_currency / list_currencies
 Resource: currency://rates  Prompt: currency_report

@@ -1,4 +1,4 @@
-"""作品集练手 Server #1：JSON / 文本工具箱。
+"""JSON / 文本工具箱 MCP Server。
 
 展示「多 tool + resource + prompt」的最小完整结构，零外部依赖、零网络。
 运行：python server.py (stdio) / --transport sse (远程)

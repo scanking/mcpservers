@@ -1,20 +1,17 @@
-# MCP Server Portfolio (Dual-Track Monetization · Software Deliverables)
+# MCP Server Collection
 
 [中文版](../../README.md)
 
-This directory contains the **software deliverables** for the "MCP Server customization + self-owned Server listing revenue share" plan.
-Each subdirectory is a standalone runnable MCP Server, with a README conversion page, dependency list, and unit tests.
+This directory contains several independently runnable MCP Servers, each with a README, dependency list, and unit tests.
 
-> Non-software actions such as marketing outreach, account registration, and payment/contracts are outside this delivery and must be performed by the owner.
-
-## Portfolio Index
+## Project Index
 
 | Project | Scenario | Capabilities | Status |
 |---|---|---|---|
-| [a-share-mcp](../../a-share-mcp/) | A-share quotes (flagship) | 4 tools + 1 resource + 1 prompt | Runnable / tested |
-| [enterprise-readonly-mcp](../../enterprise-readonly-mcp/) | Enterprise read-only queries (delivery template) | Read-only by default + write confirmation | Runnable / tested |
-| [portfolio-utils-mcp](../../portfolio-utils-mcp/) | JSON / text toolbox (practice) | Multiple tools | Runnable / tested |
-| [portfolio-currency-mcp](../../portfolio-currency-mcp/) | Currency conversion (practice, free public API) | Multiple tools + resource | Runnable / tested |
+| [a-share-mcp](../../a-share-mcp/) | A-share quotes | 4 tools + 1 resource + 1 prompt | Runnable / tested |
+| [enterprise-readonly-mcp](../../enterprise-readonly-mcp/) | Enterprise read-only queries | Read-only by default + write confirmation | Runnable / tested |
+| [portfolio-utils-mcp](../../portfolio-utils-mcp/) | JSON / text toolbox | Multiple tools | Runnable / tested |
+| [portfolio-currency-mcp](../../portfolio-currency-mcp/) | Currency conversion (free public API) | Multiple tools + resource | Runnable / tested |
 
 ## Tech Stack
 
@@ -32,7 +29,7 @@ pip install -r requirements.txt
 pytest -q                      # run all tests (no internet needed)
 ```
 
-To try one Server (flagship as example):
+To try a Server:
 
 ```bash
 npx @modelcontextprotocol/inspector python a-share-mcp/server.py
@@ -101,17 +98,9 @@ asyncio.run(main())
 | portfolio-utils-mcp | tools=4 / resources=1 / prompts=1 | JSON minify and regex extraction correct |
 | portfolio-currency-mcp | tools=2 / resources=1 / prompts=1 | 100 USD -> 668.7954 CNY |
 
-> During verification, a sqlite cross-thread issue in the enterprise Server was fixed (`check_same_thread=False`). See the [English self-check record](docs/SELF_CHECK.md) (中文: [中文自检记录](../../docs/SELF_CHECK.md)).
+> During verification, a sqlite cross-thread issue in the enterprise Server was fixed (`check_same_thread=False`).
 
-## Listing & Delivery
+## Design Principles
 
-- Listing configs: [listing/](../../listing/) (Apify / MCPize / Agensi)
-- Pre-launch 6-point checklist: [PRE_LAUNCH_CHECKLIST.md](listing/PRE_LAUNCH_CHECKLIST.md) (中文: [中文清单](../../listing/PRE_LAUNCH_CHECKLIST.md))
-- Self-check record: [SELF_CHECK.md](docs/SELF_CHECK.md) (中文: [中文记录](../../docs/SELF_CHECK.md))
-
-## Design Principles (from the dev plan)
-
-1. README at the very top — "the README is your conversion page", understandable in 30 seconds.
-2. Only free public APIs; no paid keys, no brokerage trading endpoints.
-3. One codebase listed on multiple platforms — near-zero marginal cost, channel diversification as risk hedge.
-4. Write parameter formats + examples, bilingual Chinese/English, so Agents actually pick and use the tools.
+1. Only free public APIs; no paid keys, no brokerage trading endpoints.
+2. Write parameter formats + examples, bilingual Chinese/English, so Agents actually pick and use the tools.

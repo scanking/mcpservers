@@ -1,4 +1,4 @@
-"""企业数据只读查询 MCP Server（定制交付模板 / enterprise read-only template）。
+"""企业数据只读查询 MCP Server（enterprise read-only template）。
 
 默认只读，写操作需二次确认令牌。可作为 CRM / ERP / 飞书 / 钉钉 / 数据库
 只读查询的交付起点：替换 store.py 的数据连接即可复用全部权限契约。

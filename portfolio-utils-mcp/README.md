@@ -1,4 +1,4 @@
-# JSON / 文本工具箱 MCP Server（练手作品）
+# JSON / 文本工具箱 MCP Server
 
 [English](../docs/en/portfolio-utils-mcp/README.md)
 

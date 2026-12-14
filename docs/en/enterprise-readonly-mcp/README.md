@@ -1,10 +1,10 @@
-# Enterprise Read-Only Query MCP Server (Delivery Template)
+# Enterprise Read-Only Query MCP Server
 
 [中文版](../../../enterprise-readonly-mcp/README.md)
 
 > Let AI assistants query enterprise data safely: read-only by default, table whitelist, writes require two-step confirmation. A starting point for CRM / ERP / Feishu / DingTalk / database read-only integration.
 
-## 30-Second Overview
+## Overview
 
 ```
 User: What is the total amount of paid orders?

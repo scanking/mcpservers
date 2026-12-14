@@ -1,4 +1,4 @@
-# JSON / Text Toolbox MCP Server (Practice Work)
+# JSON / Text Toolbox MCP Server
 
 [中文版](../../../portfolio-utils-mcp/README.md)
 

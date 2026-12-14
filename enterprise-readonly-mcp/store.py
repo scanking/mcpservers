@@ -29,7 +29,7 @@ def _check_select(sql: str) -> None:
 
 def _check_tables(sql: str, allowed: set[str] | frozenset[str]) -> None:
     """从 FROM / JOIN 子句中抽取表名，拒绝不在白名单的表。
-    简易词法实现，足以覆盖交付模板的常见查询；生产可替换为 SQL 解析器。
+    简易词法实现，足以覆盖常见查询；生产可替换为 SQL 解析器。
     """
     import re
 

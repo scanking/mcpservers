@@ -1,4 +1,4 @@
-# 汇率换算 MCP Server（练手作品）
+# 汇率换算 MCP Server
 
 [English](../docs/en/portfolio-currency-mcp/README.md)
 

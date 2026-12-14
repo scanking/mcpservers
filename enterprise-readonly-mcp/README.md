@@ -1,10 +1,10 @@
-# 企业数据只读查询 MCP Server（交付模板）
+# 企业数据只读查询 MCP Server
 
 [English](../docs/en/enterprise-readonly-mcp/README.md)
 
 > 让 AI 助手安全地查询企业数据：默认只读、表白名单、写操作必须二次确认。可作为 CRM / ERP / 飞书 / 钉钉 / 数据库只读接入的交付起点。
 
-## 30 秒看懂
+## 简介
 
 ```
 用户：已付款订单总金额是多少？

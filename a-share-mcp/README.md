@@ -6,7 +6,7 @@
 
 [![MCP](https://img.shields.io/badge/MCP-server-green)](https://modelcontextprotocol.io)
 
-## 30 秒看懂
+## 简介
 
 对 AI 说「查一下贵州茅台现在多少钱」「帮我筛 10 元以下的股票」「半导体板块今天怎么样」，它会自动调用本 Server 的 Tool 返回结果。
 
@@ -85,7 +85,3 @@ python server.py --transport sse   # 0.0.0.0:8000
 ```bash
 pytest -q        # 全部 mock，无需联网
 ```
-
-## 上架
-
-Apify / MCPize / Agensi 配置见仓库 `listing/` 目录；上架前必过 6 条见 `listing/PRE_LAUNCH_CHECKLIST.md`。

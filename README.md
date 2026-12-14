@@ -1,20 +1,17 @@
-# MCP Server 作品集（双轨变现 · 软件交付）
+# MCP Server 集合
 
 [English](docs/en/README.md)
 
-本目录是「MCP Server 定制 + 自有 Server 上架分成」计划的**软件交付物**集合。
-每个子目录都是一个可独立运行的 MCP Server，含 README 转化页、依赖清单与单元测试。
-
-> 营销投递、账号注册、收款合同等非软件动作不在本交付范围内，需由负责人自行执行。
+本目录包含多个可独立运行的 MCP Server，每个子目录均含 README、依赖清单与单元测试。
 
 ## 作品索引
 
 | 项目 | 场景 | 能力 | 状态 |
 |---|---|---|---|
-| [a-share-mcp](a-share-mcp/) | A 股行情查询（旗舰） | 4 tool + 1 resource + 1 prompt | 可运行 / 有测试 |
-| [enterprise-readonly-mcp](enterprise-readonly-mcp/) | 企业数据只读查询（交付模板） | 只读默认 + 写操作二次确认 | 可运行 / 有测试 |
-| [portfolio-utils-mcp](portfolio-utils-mcp/) | JSON / 文本工具箱（练手） | 多 tool | 可运行 / 有测试 |
-| [portfolio-currency-mcp](portfolio-currency-mcp/) | 汇率换算（练手，免费公开接口） | 多 tool + resource | 可运行 / 有测试 |
+| [a-share-mcp](a-share-mcp/) | A 股行情查询 | 4 tool + 1 resource + 1 prompt | 可运行 / 有测试 |
+| [enterprise-readonly-mcp](enterprise-readonly-mcp/) | 企业数据只读查询 | 只读默认 + 写操作二次确认 | 可运行 / 有测试 |
+| [portfolio-utils-mcp](portfolio-utils-mcp/) | JSON / 文本工具箱 | 多 tool | 可运行 / 有测试 |
+| [portfolio-currency-mcp](portfolio-currency-mcp/) | 汇率换算（免费公开接口） | 多 tool + resource | 可运行 / 有测试 |
 
 ## 统一技术栈
 
@@ -32,7 +29,7 @@ pip install -r requirements.txt
 pytest -q                      # 运行全部测试（无需联网）
 ```
 
-调通单个 Server（以旗舰为例）：
+调通单个 Server：
 
 ```bash
 npx @modelcontextprotocol/inspector python a-share-mcp/server.py
@@ -101,17 +98,9 @@ asyncio.run(main())
 | portfolio-utils-mcp | tools=4 / resources=1 / prompts=1 | JSON 压缩、正则提取均正确 |
 | portfolio-currency-mcp | tools=2 / resources=1 / prompts=1 | 100 USD → 668.7954 CNY |
 
-> 试运行中修复了企业 Server 的 sqlite 跨线程问题（`check_same_thread=False`）。详见 [docs/SELF_CHECK.md](docs/SELF_CHECK.md)。
+> 试运行中修复了企业 Server 的 sqlite 跨线程问题（`check_same_thread=False`）。
 
-## 上架与交付
+## 设计原则
 
-- 上架配置：[listing/](listing/)（Apify / MCPize / Agensi）
-- 上架前必过 6 条自检：[listing/PRE_LAUNCH_CHECKLIST.md](listing/PRE_LAUNCH_CHECKLIST.md)
-- 自检记录：[docs/SELF_CHECK.md](docs/SELF_CHECK.md)
-
-## 设计原则（来自开发计划）
-
-1. README 写在最顶部——「README 就是你的转化页」，陌生人 30 秒看懂。
-2. 只用免费公开接口，不绑付费 Key、不碰券商交易接口。
-3. 一份代码可同时上多个平台，边际成本近零，渠道分散即风险对冲。
-4. 参数写清格式 + 示例，中英双语，避免 Agent 不选不用。
+1. 只用免费公开接口，不绑付费 Key、不碰券商交易接口。
+2. 参数写清格式 + 示例，中英双语，避免 Agent 不选不用。
