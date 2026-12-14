@@ -1,6 +1,6 @@
 ---
 name: a-share-quote
-description: Query A-share real-time quotes, daily K-lines, low-price stock screening and sector heat. Free public data source, zero API Key. 查询 A 股实时行情、日 K 线、低价股筛选与板块热度，免费公开数据源，零 API Key。
+description: Query A-share real-time quotes, daily K-lines, low-price stock screening and sector heat. Free public data source, zero API key. 查询 A 股实时行情、日 K 线、低价股筛选与板块热度，免费公开数据源，零 API Key。
 version: 0.1.0
 pricing: 3
 category: Finance

@@ -11,7 +11,7 @@ MCPize pays 80% revenue share, hosting + payment + tax handled, deploy command `
 npx mcpize deploy --config listing/mcpize/mcpize.json
 ```
 
-The title and description already include real search keywords: `mcp server`, `a-share`, `stock quote`, `free`, `no api key`.
+The title and description already include real search keywords: `mcp server`, `A-share`, `stock quote`, `free`, `no api key`.
 Free quota strategy: new tools free for traction, raise price after accumulating reviews and call volume (market ranking favors "used by many").
 
 ## Checklist
