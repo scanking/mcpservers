@@ -178,15 +178,15 @@ def fetch_daily_kline(symbol: str, days: int = 60) -> dict:
         symbol: 股票代码，如 600519 / sh600519。
         days: 天数，范围 1-320，默认 60。
     """
-    code = normalize_symbol(symbol)
-    days = max(1, min(int(days), 320))
-    url = f"{KLINE_URL}?param={code},day,,,{days},qfq"
     try:
+        code = normalize_symbol(symbol)
+        days = max(1, min(int(days), 320))
+        url = f"{KLINE_URL}?param={code},day,,,{days},qfq"
         resp = requests.get(url, timeout=TIMEOUT)
         resp.raise_for_status()
         payload = resp.json()
-    except (requests.RequestException, ValueError) as exc:
-        return {"error": f"K 线接口请求失败 / kline request failed: {exc}"}
+    except (QueryError, requests.RequestException, ValueError) as exc:
+        return {"error": f"K 线查询失败 / kline failed: {exc}"}
 
     if payload.get("code") != 0:
         return {"error": f"K 线接口返回异常 / kline api error: {payload.get('msg', payload.get('code'))}"}

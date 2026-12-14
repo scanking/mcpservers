@@ -23,7 +23,6 @@ from fastmcp import FastMCP
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from query import (  # noqa: E402
     HOT_LIST,
-    QueryError,
     fetch_daily_kline,
     fetch_quotes,
     filter_low_price,
@@ -41,13 +40,8 @@ def get_realtime_quote(symbol: str) -> dict:
         symbol: 股票代码，支持 600519 / sh600519 / 000858.SZ。
                 Example: "sh600519" (贵州茅台), "000858" (五粮液).
     """
-    try:
-        rows = fetch_quotes([symbol])
-        return rows[0] if rows else {"error": "无结果 / no result"}
-    except QueryError as exc:
-        return {"error": str(exc)}
-    except Exception as exc:  # 兜底：错误返回不抛栈
-        return {"error": f"查询失败 / query failed: {exc}"}
+    rows = fetch_quotes([symbol])
+    return rows[0] if rows else {"error": "无结果 / no result"}
 
 
 @mcp.tool()
@@ -58,12 +52,7 @@ def get_daily_kline(symbol: str, days: int = 60) -> dict:
         symbol: 股票代码，如 sh600519 / 600519。Example: "sh600519".
         days: 天数 1-320，默认 60。Example: 60.
     """
-    try:
-        return fetch_daily_kline(symbol, days)
-    except (QueryError, ValueError) as exc:
-        return {"error": str(exc)}
-    except Exception as exc:
-        return {"error": f"K 线查询失败 / kline failed: {exc}"}
+    return fetch_daily_kline(symbol, days)
 
 
 @mcp.tool()
@@ -74,10 +63,7 @@ def filter_low_price_stocks(symbols: list[str], max_price: float = 10.0) -> dict
         symbols: 股票代码列表。Example: ["sh600519", "sz000001", "600606"].
         max_price: 价格上限（元，含），默认 10.0。Example: 10.0.
     """
-    try:
-        return filter_low_price(symbols, max_price)
-    except Exception as exc:
-        return {"error": f"筛选失败 / filter failed: {exc}"}
+    return filter_low_price(symbols, max_price)
 
 
 @mcp.tool()
@@ -88,10 +74,7 @@ def get_sector_heat(sector: str = "") -> dict:
         sector: 板块中文名如「银行」「半导体」；留空返回全部。
                 Example: "银行". Available: 银行/白酒/证券/半导体/新能源车/医药/地产/科技.
     """
-    try:
-        return sector_heat(sector or None)
-    except Exception as exc:
-        return {"error": f"板块查询失败 / sector query failed: {exc}"}
+    return sector_heat(sector or None)
 
 
 @mcp.resource("ashare://hot-list")

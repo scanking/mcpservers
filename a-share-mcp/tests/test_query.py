@@ -90,6 +90,8 @@ def test_fetch_daily_kline_mock(monkeypatch):
     result = query.fetch_daily_kline("600519", 2)
     assert result["count"] == 2
     assert result["candles"][0]["close"] == 105.0
+    assert "error" in query.fetch_daily_kline("bad", 2)  # 坏代码不抛栈
+    assert "error" in query.fetch_daily_kline("600519", "x")  # 坏天数不抛栈
 
 
 def test_filter_low_price_mock(monkeypatch):
