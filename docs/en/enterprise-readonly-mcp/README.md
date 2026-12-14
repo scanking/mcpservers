@@ -35,9 +35,9 @@ Security contract:
 | `customers` | id, name, region |
 | `employees` | id, name, dept |
 
-The demo DB is an in-memory sqlite database, **for running and testing only**; for real delivery replace the connection in `store.py` with a read-only data connection — the permission contract stays the same.
+The demo DB is an in-memory sqlite database, **for running and testing only**; for real integration replace the connection in `store.py` with a read-only data connection — the permission contract stays the same.
 
-## Permission Scheme (Delivery Points)
+## Permission Scheme
 
 1. Use a read-only database account; disable DDL/DML privileges (app-side whitelist is the second line of defense).
 2. Always use bound parameters `?` to prevent SQL injection.

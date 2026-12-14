@@ -1,7 +1,7 @@
 """企业只读查询的数据层模板。
 
 默认只读：仅暴露 SELECT 类查询与白名单表；写操作需要显式二次确认令牌。
-数据源为可注入的 sqlite 内存库（演示/测试用），真实交付时替换为 CRM/ERP/飞书/钉钉
+数据源为可注入的 sqlite 内存库（演示/测试用），实际接入时替换为 CRM/ERP/飞书/钉钉
 的只读连接，但保持本模块的「只读白名单 + 二次确认」契约不变。
 """
 
@@ -41,7 +41,7 @@ def _check_tables(sql: str, allowed: set[str] | frozenset[str]) -> None:
 
 
 def build_demo_db() -> sqlite3.Connection:
-    """构造演示用内存数据库（交付时移除，仅用于跑通与测试）。"""
+    """构造演示用内存数据库（实际接入时移除，仅用于跑通与测试）。"""
     # check_same_thread=False：FastMCP 在独立线程中调用工具，需允许跨线程使用连接
     conn = sqlite3.connect(":memory:", check_same_thread=False)
     conn.execute("CREATE TABLE orders (id INTEGER, customer TEXT, amount REAL, status TEXT)")

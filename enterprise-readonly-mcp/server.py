@@ -1,7 +1,7 @@
 """企业数据只读查询 MCP Server（enterprise read-only template）。
 
 默认只读，写操作需二次确认令牌。可作为 CRM / ERP / 飞书 / 钉钉 / 数据库
-只读查询的交付起点：替换 store.py 的数据连接即可复用全部权限契约。
+只读查询的起点：替换 store.py 的数据连接即可复用全部权限契约。
 
 暴露：
     Tool  query_readonly      只读 SELECT 查询（白名单表）
@@ -28,7 +28,7 @@ from store import (  # noqa: E402
 )
 
 mcp = FastMCP("enterprise-readonly-mcp")
-_conn = build_demo_db()  # 演示用；真实交付时注入只读连接
+_conn = build_demo_db()  # 演示用；实际接入时注入只读连接
 
 
 @mcp.tool()
