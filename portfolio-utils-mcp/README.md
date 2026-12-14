@@ -1,5 +1,7 @@
 # JSON / 文本工具箱 MCP Server（练手作品）
 
+[English](../docs/en/portfolio-utils-mcp/README.md)
+
 > 零依赖、零网络的多 Tool + Resource + Prompt 示例，展示 MCP Server 最小完整结构。
 
 ## 能力

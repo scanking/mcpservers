@@ -1,5 +1,7 @@
 # 自检执行记录
 
+[English](en/docs/SELF_CHECK.md)
+
 日期：2026-12-14
 环境：Windows 11 / Python 3.12.1 / fastmcp 4.2.9 / pytest
 

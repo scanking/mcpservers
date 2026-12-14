@@ -1,5 +1,7 @@
 # 上架前必过 6 条（逐条自检）
 
+[English](../docs/en/listing/PRE_LAUNCH_CHECKLIST.md)
+
 > 平台审核卡最多的地方。每条给出「检查方法」与「当前状态」。
 
 ## 1. 干净 venv 全量跑通

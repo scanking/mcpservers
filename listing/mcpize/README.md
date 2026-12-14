@@ -1,5 +1,7 @@
 # MCPize 上架说明（Server#1）
 
+[English](../../docs/en/listing/mcpize/README.md)
+
 MCPize 分成 80%，托管 + 支付 + 税务全包，部署命令 `npx mcpize deploy`。
 
 ## 上架步骤

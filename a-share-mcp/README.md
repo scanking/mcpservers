@@ -1,5 +1,7 @@
 # A 股行情 MCP Server
 
+[English](../docs/en/a-share-mcp/README.md)
+
 > 让 AI 助手直接查询 A 股实时行情、日 K 线、低价股与板块热度——免费公开数据源，零 API Key，国内直连。
 
 [![MCP](https://img.shields.io/badge/MCP-server-green)](https://modelcontextprotocol.io)

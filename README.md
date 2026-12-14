@@ -1,5 +1,7 @@
 # MCP Server 作品集（双轨变现 · 软件交付）
 
+[English](docs/en/README.md)
+
 本目录是「MCP Server 定制 + 自有 Server 上架分成」计划的**软件交付物**集合。
 每个子目录都是一个可独立运行的 MCP Server，含 README 转化页、依赖清单与单元测试。
 

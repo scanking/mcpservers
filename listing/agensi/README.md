@@ -1,5 +1,7 @@
 # Agensi 上架说明（Server#1）
 
+[English](../../docs/en/listing/agensi/README.md)
+
 Agensi 分成 70%，以 `SKILL.md` 形式上架，定价区间 $3-$59。
 
 ## 上架

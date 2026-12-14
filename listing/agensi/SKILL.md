@@ -7,6 +7,8 @@ category: Finance
 tags: [mcp, stock, a-share, finance, free, no-api-key]
 ---
 
+[English](../../docs/en/listing/agensi/SKILL.md)
+
 # A-Share Quote Skill
 
 让 AI 助手查询 A 股行情：实时价格、涨跌幅、日 K、低价股、板块热度。

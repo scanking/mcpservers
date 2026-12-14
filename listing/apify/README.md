@@ -1,5 +1,7 @@
 # Apify 上架说明（Server#1 行情查询）
 
+[English](../../docs/en/listing/apify/README.md)
+
 Apify 分成 80%，月付开发者超 $1.4M。本目录给出 Actor 打包骨架。
 
 ## 目录
