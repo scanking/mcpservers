@@ -13,6 +13,7 @@ This directory contains several independently runnable MCP Servers, each with a 
 | [portfolio-utils-mcp](../../portfolio-utils-mcp/) | JSON / text toolbox | Multiple tools | Runnable / tested |
 | [portfolio-currency-mcp](../../portfolio-currency-mcp/) | Currency conversion (free public API) | Multiple tools + resource | Runnable / tested |
 | [unit-converter-mcp](../../unit-converter-mcp/) | Unit conversion (length/weight/temperature) | 3 tools + 1 resource + 1 prompt | Runnable / tested |
+| [crypto-utils-mcp](../../crypto-utils-mcp/) | Hash & encoding tools | 4 tools + 1 resource + 1 prompt | Runnable / tested |
 
 ## Tech Stack
 
@@ -54,6 +55,7 @@ SERVERS = {
     'portfolio-utils-mcp': 'portfolio-utils-mcp/server.py',
     'portfolio-currency-mcp': 'portfolio-currency-mcp/server.py',
     'unit-converter-mcp': 'unit-converter-mcp/server.py',
+    'crypto-utils-mcp': 'crypto-utils-mcp/server.py',
 }
 
 async def main():
@@ -87,6 +89,7 @@ async def main():
     await call('portfolio-utils-mcp/server.py', 'json_minify', {'text':'{\"a\": 1}'})
     await call('portfolio-currency-mcp/server.py', 'convert_currency', {'amount':100,'from_currency':'USD','to_currency':'CNY'})
     await call('unit-converter-mcp/server.py', 'convert_unit', {'value':100,'from_unit':'cm','to_unit':'m'})
+    await call('crypto-utils-mcp/server.py', 'hash_text_tool', {'text':'hello','algo':'sha256'})
 
 asyncio.run(main())
 "
@@ -101,6 +104,7 @@ asyncio.run(main())
 | portfolio-utils-mcp | tools=4 / resources=1 / prompts=1 | JSON minify and regex extraction correct |
 | portfolio-currency-mcp | tools=2 / resources=1 / prompts=1 | 100 USD -> 668.7954 CNY |
 | unit-converter-mcp | tools=3 / resources=1 / prompts=1 | 100 cm -> 1 m, 100 C -> 212 F |
+| crypto-utils-mcp | tools=4 / resources=1 / prompts=1 | sha256 of "hello", base64 round-trip |
 
 > During verification, a sqlite cross-thread issue in the enterprise Server was fixed (`check_same_thread=False`).
 
