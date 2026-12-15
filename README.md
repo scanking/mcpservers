@@ -12,6 +12,7 @@
 | [enterprise-readonly-mcp](enterprise-readonly-mcp/) | 企业数据只读查询 | 只读默认 + 写操作二次确认 | 可运行 / 有测试 |
 | [portfolio-utils-mcp](portfolio-utils-mcp/) | JSON / 文本工具箱 | 多 tool | 可运行 / 有测试 |
 | [portfolio-currency-mcp](portfolio-currency-mcp/) | 汇率换算（免费公开接口） | 多 tool + resource | 可运行 / 有测试 |
+| [unit-converter-mcp](unit-converter-mcp/) | 单位换算（长度/重量/温度） | 3 tool + 1 resource + 1 prompt | 可运行 / 有测试 |
 
 ## 统一技术栈
 
@@ -52,6 +53,7 @@ SERVERS = {
     'enterprise-readonly-mcp': 'enterprise-readonly-mcp/server.py',
     'portfolio-utils-mcp': 'portfolio-utils-mcp/server.py',
     'portfolio-currency-mcp': 'portfolio-currency-mcp/server.py',
+    'unit-converter-mcp': 'unit-converter-mcp/server.py',
 }
 
 async def main():
@@ -84,6 +86,7 @@ async def main():
     await call('enterprise-readonly-mcp/server.py', 'query_readonly_tool', {'sql':'SELECT id,name FROM customers'})
     await call('portfolio-utils-mcp/server.py', 'json_minify', {'text':'{\"a\": 1}'})
     await call('portfolio-currency-mcp/server.py', 'convert_currency', {'amount':100,'from_currency':'USD','to_currency':'CNY'})
+    await call('unit-converter-mcp/server.py', 'convert_unit', {'value':100,'from_unit':'cm','to_unit':'m'})
 
 asyncio.run(main())
 "
@@ -97,6 +100,7 @@ asyncio.run(main())
 | enterprise-readonly-mcp | tools=4 / resources=0 / prompts=1 | 数据字典 3 张表、只读查询返回记录、写操作被拒绝 |
 | portfolio-utils-mcp | tools=4 / resources=1 / prompts=1 | JSON 压缩、正则提取均正确 |
 | portfolio-currency-mcp | tools=2 / resources=1 / prompts=1 | 100 USD → 668.7954 CNY |
+| unit-converter-mcp | tools=3 / resources=1 / prompts=1 | 100 cm → 1 m、100°C → 212°F |
 
 > 试运行中修复了企业 Server 的 sqlite 跨线程问题（`check_same_thread=False`）。
 

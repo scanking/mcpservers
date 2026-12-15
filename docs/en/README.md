@@ -12,6 +12,7 @@ This directory contains several independently runnable MCP Servers, each with a 
 | [enterprise-readonly-mcp](../../enterprise-readonly-mcp/) | Enterprise read-only queries | Read-only by default + write confirmation | Runnable / tested |
 | [portfolio-utils-mcp](../../portfolio-utils-mcp/) | JSON / text toolbox | Multiple tools | Runnable / tested |
 | [portfolio-currency-mcp](../../portfolio-currency-mcp/) | Currency conversion (free public API) | Multiple tools + resource | Runnable / tested |
+| [unit-converter-mcp](../../unit-converter-mcp/) | Unit conversion (length/weight/temperature) | 3 tools + 1 resource + 1 prompt | Runnable / tested |
 
 ## Tech Stack
 
@@ -52,6 +53,7 @@ SERVERS = {
     'enterprise-readonly-mcp': 'enterprise-readonly-mcp/server.py',
     'portfolio-utils-mcp': 'portfolio-utils-mcp/server.py',
     'portfolio-currency-mcp': 'portfolio-currency-mcp/server.py',
+    'unit-converter-mcp': 'unit-converter-mcp/server.py',
 }
 
 async def main():
@@ -84,6 +86,7 @@ async def main():
     await call('enterprise-readonly-mcp/server.py', 'query_readonly_tool', {'sql':'SELECT id,name FROM customers'})
     await call('portfolio-utils-mcp/server.py', 'json_minify', {'text':'{\"a\": 1}'})
     await call('portfolio-currency-mcp/server.py', 'convert_currency', {'amount':100,'from_currency':'USD','to_currency':'CNY'})
+    await call('unit-converter-mcp/server.py', 'convert_unit', {'value':100,'from_unit':'cm','to_unit':'m'})
 
 asyncio.run(main())
 "
@@ -97,6 +100,7 @@ asyncio.run(main())
 | enterprise-readonly-mcp | tools=4 / resources=0 / prompts=1 | Data dictionary of 3 tables, read-only query returns records, writes rejected |
 | portfolio-utils-mcp | tools=4 / resources=1 / prompts=1 | JSON minify and regex extraction correct |
 | portfolio-currency-mcp | tools=2 / resources=1 / prompts=1 | 100 USD -> 668.7954 CNY |
+| unit-converter-mcp | tools=3 / resources=1 / prompts=1 | 100 cm -> 1 m, 100 C -> 212 F |
 
 > During verification, a sqlite cross-thread issue in the enterprise Server was fixed (`check_same_thread=False`).
 
